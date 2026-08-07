@@ -22,7 +22,11 @@ SECRET_KEY = 'django-insecure-7a&6b&75=k)utau!+8%9nc-7n-ld9c+y#si6a2e!zjvqpy=m5v
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'vaishnavi12damale.pythonanywhere.com',
+    'localhost',
+    '127.0.0.1',
+]
 
 
 # =========================================================
