@@ -1,0 +1,587 @@
+{% extends 'base.html' %}
+
+{% block title %}
+
+Home | StudentHub
+
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="bg-light py-5">
+
+
+<div class="container py-4">
+
+    <div class="row align-items-center g-5">
+
+
+        <!-- LEFT CONTENT -->
+
+        <div class="col-lg-7">
+
+
+            <span class="badge text-bg-primary rounded-pill px-3 py-2 mb-3">
+
+                <i class="bi bi-stars me-1"></i>
+
+                Smart Student Management Platform
+
+            </span>
+
+
+            <h1 class="display-3 fw-bold text-dark">
+
+                Manage Students.
+
+                <br>
+
+                <span class="text-primary">
+
+                    Manage Success.
+
+                </span>
+
+            </h1>
+
+
+            <p class="lead text-secondary mt-4">
+
+                A centralized platform designed to help you manage
+
+                student records efficiently, securely, and effortlessly.
+
+            </p>
+
+
+            <div class="d-flex gap-2 mt-4">
+
+
+                <a
+                    href="{% url 'student_list' %}"
+                    class="btn btn-primary btn-lg px-4"
+                >
+
+                    <i class="bi bi-people me-2"></i>
+
+                    View Students
+
+                </a>
+
+
+                <a
+                    href="{% url 'add_student' %}"
+                    class="btn btn-outline-primary btn-lg px-4"
+                >
+
+                    <i class="bi bi-person-plus me-2"></i>
+
+                    Add Student
+
+                </a>
+
+
+            </div>
+
+
+            <!-- QUICK STATS -->
+
+            <div class="row mt-5">
+
+
+                <div class="col-4 border-end">
+
+                    <h4 class="fw-bold mb-1">
+
+                        100%
+
+                    </h4>
+
+
+                    <small class="text-muted">
+
+                        Organized
+
+                    </small>
+
+                </div>
+
+
+                <div class="col-4 border-end ps-4">
+
+                    <h4 class="fw-bold mb-1">
+
+                        24/7
+
+                    </h4>
+
+
+                    <small class="text-muted">
+
+                        Accessible
+
+                    </small>
+
+                </div>
+
+
+                <div class="col-4 ps-4">
+
+                    <h4 class="fw-bold mb-1">
+
+                        Secure
+
+                    </h4>
+
+
+                    <small class="text-muted">
+
+                        Records
+
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- DASHBOARD PREVIEW -->
+
+        <div class="col-lg-5">
+
+
+            <div class="card border-0 shadow-lg rounded-4">
+
+
+                <div class="card-body p-4">
+
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+
+
+                        <div>
+
+                            <small class="text-muted fw-semibold">
+
+                                SYSTEM OVERVIEW
+
+                            </small>
+
+
+                            <h5 class="fw-bold mb-0 mt-1">
+
+                                Student Dashboard
+
+                            </h5>
+
+                        </div>
+
+
+                        <div
+                            class="bg-primary-subtle text-primary rounded-3 p-3"
+                        >
+
+                            <i class="bi bi-bar-chart-fill fs-5"></i>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- STAT CARD -->
+
+                    <div class="bg-light rounded-3 p-3 mb-3">
+
+
+                        <div class="d-flex align-items-center gap-3">
+
+
+                            <div
+                                class="bg-primary-subtle text-primary rounded-3 p-3"
+                            >
+
+                                <i class="bi bi-people-fill fs-4"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <small class="text-muted">
+
+                                    Total Students
+
+                                </small>
+
+
+                                <h5 class="fw-bold mb-0 text-success">
+
+                                    <i class="bi bi-graph-up-arrow me-1"></i>
+
+                                    Growing
+
+                                </h5>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SYSTEM STATUS -->
+
+                    <div class="d-flex justify-content-between py-3 border-bottom">
+
+
+                        <span class="text-secondary">
+
+                            <i class="bi bi-check-circle-fill text-primary me-2"></i>
+
+                            Student Records
+
+                        </span>
+
+
+                        <span class="badge text-bg-success">
+
+                            Managed
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="d-flex justify-content-between py-3 border-bottom">
+
+
+                        <span class="text-secondary">
+
+                            <i class="bi bi-search text-primary me-2"></i>
+
+                            Search & Filter
+
+                        </span>
+
+
+                        <span class="badge text-bg-success">
+
+                            Available
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="d-flex justify-content-between py-3">
+
+
+                        <span class="text-secondary">
+
+                            <i class="bi bi-shield-check text-primary me-2"></i>
+
+                            Secure System
+
+                        </span>
+
+
+                        <span class="badge text-bg-success">
+
+                            Active
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- FEATURES SECTION -->
+
+<section class="py-5 bg-white">
+
+
+<div class="container py-4">
+
+
+    <div class="text-center mb-5">
+
+
+        <span class="text-primary fw-bold small">
+
+            POWERFUL FEATURES
+
+        </span>
+
+
+        <h2 class="fw-bold mt-2">
+
+            Everything You Need
+
+            <br>
+
+            To Manage Students
+
+        </h2>
+
+
+        <p class="text-muted mt-3">
+
+            Simple tools. Organized records. Better management.
+
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+
+        <!-- MANAGE STUDENTS -->
+
+        <div class="col-lg-4">
+
+
+            <div class="card h-100 border-0 shadow-sm">
+
+
+                <div class="card-body p-4">
+
+
+                    <div
+                        class="bg-primary-subtle text-primary rounded-3 p-3 d-inline-block mb-3"
+                    >
+
+                        <i class="bi bi-people-fill fs-4"></i>
+
+                    </div>
+
+
+                    <h4 class="fw-bold">
+
+                        Manage Students
+
+                    </h4>
+
+
+                    <p class="text-muted">
+
+                        View and manage all student records from one
+
+                        organized and centralized location.
+
+                    </p>
+
+
+                    <a
+                        href="{% url 'student_list' %}"
+                        class="btn btn-outline-primary mt-2"
+                    >
+
+                        View Students
+
+                        <i class="bi bi-arrow-right ms-1"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD STUDENTS -->
+
+        <div class="col-lg-4">
+
+
+            <div class="card h-100 border-0 shadow-sm">
+
+
+                <div class="card-body p-4">
+
+
+                    <div
+                        class="bg-success-subtle text-success rounded-3 p-3 d-inline-block mb-3"
+                    >
+
+                        <i class="bi bi-person-plus-fill fs-4"></i>
+
+                    </div>
+
+
+                    <h4 class="fw-bold">
+
+                        Add Students
+
+                    </h4>
+
+
+                    <p class="text-muted">
+
+                        Easily register new students and store their
+
+                        academic and personal information.
+
+                    </p>
+
+
+                    <a
+                        href="{% url 'add_student' %}"
+                        class="btn btn-outline-success mt-2"
+                    >
+
+                        Add Student
+
+                        <i class="bi bi-arrow-right ms-1"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD -->
+
+        <div class="col-lg-4">
+
+
+            <div class="card h-100 border-0 shadow-sm">
+
+
+                <div class="card-body p-4">
+
+
+                    <div
+                        class="bg-dark-subtle text-dark rounded-3 p-3 d-inline-block mb-3"
+                    >
+
+                        <i class="bi bi-grid-1x2-fill fs-4"></i>
+
+                    </div>
+
+
+                    <h4 class="fw-bold">
+
+                        Admin Dashboard
+
+                    </h4>
+
+
+                    <p class="text-muted">
+
+                        Get a clear overview of your student database
+
+                        and manage your system efficiently.
+
+                    </p>
+
+
+                    <a
+                        href="{% url 'admin_dashboard' %}"
+                        class="btn btn-outline-dark mt-2"
+                    >
+
+                        Open Dashboard
+
+                        <i class="bi bi-arrow-right ms-1"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="py-5">
+
+
+<div class="container">
+
+
+    <div class="bg-primary rounded-4 p-5 text-white">
+
+
+        <div class="row align-items-center">
+
+
+            <div class="col-md-8">
+
+
+                <h3 class="fw-bold">
+
+                    Ready to manage your student records?
+
+                </h3>
+
+
+                <p class="mb-0 text-white-50">
+
+                    Start organizing your student information today.
+
+                </p>
+
+            </div>
+
+
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+
+                <a
+                    href="{% url 'add_student' %}"
+                    class="btn btn-light"
+                >
+
+                    <i class="bi bi-plus-circle me-2"></i>
+
+                    Add New Student
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,591 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+
+Student Dashboard | Student Management System
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="container mt-5 mb-5">
+
+
+    <!-- Dashboard Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                Student Dashboard
+
+            </h2>
+
+
+            <p class="text-muted mb-0">
+
+                Welcome, {{ student.name }}
+
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'upload_note' %}"
+            class="btn btn-primary"
+        >
+
+            Upload Note
+
+        </a>
+
+
+    </div>
+
+
+    <!-- Student Information -->
+
+    <div class="row g-4 mb-4">
+
+
+        <div class="col-md-4">
+
+
+            <div class="card shadow-sm h-100">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+
+                        Student Name
+
+                    </h6>
+
+
+                    <h5>
+
+                        {{ student.name }}
+
+                    </h5>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="col-md-4">
+
+
+            <div class="card shadow-sm h-100">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+
+                        Student ID
+
+                    </h6>
+
+
+                    <h5>
+
+                        {{ student.student_id }}
+
+                    </h5>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="col-md-4">
+
+
+            <div class="card shadow-sm h-100">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+
+                        Course
+
+                    </h6>
+
+
+                    <h5>
+
+                        {{ student.course }}
+
+                    </h5>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Quick Actions -->
+
+    <div class="card shadow-sm mb-4">
+
+
+        <div class="card-header">
+
+
+            <h5 class="mb-0">
+
+                Quick Actions
+
+            </h5>
+
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            <a
+                href="{% url 'student_profile' %}"
+                class="btn btn-outline-primary me-2"
+            >
+
+                View Profile
+
+            </a>
+
+
+            <a
+                href="{% url 'student_notes' %}"
+                class="btn btn-outline-success me-2"
+            >
+
+                My Notes
+
+            </a>
+
+
+            <a
+                href="{% url 'upload_note' %}"
+                class="btn btn-outline-dark me-2"
+            >
+
+                Upload New Note
+
+            </a>
+
+
+            <a
+                href="{% url 'student_homework' %}"
+                class="btn btn-outline-info me-2"
+            >
+
+                My Homework
+
+            </a>
+
+
+            <a
+                href="{% url 'upload_homework' %}"
+                class="btn btn-outline-secondary"
+            >
+
+                Upload New Homework
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Uploaded Notes -->
+
+    <div class="card shadow-sm">
+
+
+        <div class="card-header d-flex justify-content-between align-items-center">
+
+
+            <h5 class="mb-0">
+
+                My Uploaded Notes
+
+            </h5>
+
+
+            <a
+                href="{% url 'student_notes' %}"
+                class="btn btn-sm btn-secondary"
+            >
+
+                View All
+
+            </a>
+
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            {% if notes %}
+
+
+                <div class="table-responsive">
+
+
+                    <table class="table table-hover align-middle">
+
+
+                        <thead class="table-dark">
+
+
+                            <tr>
+
+
+                                <th>
+
+                                    Title
+
+                                </th>
+
+
+                                <th>
+
+                                    Description
+
+                                </th>
+
+
+                                <th>
+
+                                    Uploaded On
+
+                                </th>
+
+
+                                <th>
+
+                                    File
+
+                                </th>
+
+
+                            </tr>
+
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            {% for note in notes|slice:":5" %}
+
+
+                                <tr>
+
+
+                                    <td>
+
+                                        {{ note.title }}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ note.description|default:"-" }}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ note.uploaded_at|date:"d M Y" }}
+
+                                    </td>
+
+
+                                    <td>
+
+
+                                        <a
+                                            href="{{ note.file.url }}"
+                                            target="_blank"
+                                            class="btn btn-sm btn-primary"
+                                        >
+
+                                            Open
+
+                                        </a>
+
+
+                                    </td>
+
+
+                                </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            {% else %}
+
+
+                <div class="text-center py-4">
+
+
+                    <p class="text-muted">
+
+                        You have not uploaded any notes yet.
+
+                    </p>
+
+
+                    <a
+                        href="{% url 'upload_note' %}"
+                        class="btn btn-primary"
+                    >
+
+                        Upload Your First Note
+
+                    </a>
+
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Uploaded Homework -->
+
+    <div class="card shadow-sm mt-4">
+
+
+        <div class="card-header d-flex justify-content-between align-items-center">
+
+
+            <h5 class="mb-0">
+
+                My Uploaded Homework
+
+            </h5>
+
+
+            <a
+                href="{% url 'student_homework' %}"
+                class="btn btn-sm btn-secondary"
+            >
+
+                View All
+
+            </a>
+
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            {% if homeworks %}
+
+
+                <div class="table-responsive">
+
+
+                    <table class="table table-hover align-middle">
+
+
+                        <thead class="table-dark">
+
+
+                            <tr>
+
+
+                                <th>
+
+                                    Title
+
+                                </th>
+
+
+                                <th>
+
+                                    Subject
+
+                                </th>
+
+
+                                <th>
+
+                                    Uploaded On
+
+                                </th>
+
+
+                                <th>
+
+                                    File
+
+                                </th>
+
+
+                            </tr>
+
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            {% for homework in homeworks|slice:":5" %}
+
+
+                                <tr>
+
+
+                                    <td>
+
+                                        {{ homework.title }}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ homework.subject }}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ homework.uploaded_at|date:"d M Y" }}
+
+                                    </td>
+
+
+                                    <td>
+
+
+                                        <a
+                                            href="{{ homework.file.url }}"
+                                            target="_blank"
+                                            class="btn btn-sm btn-primary"
+                                        >
+
+                                            Open
+
+                                        </a>
+
+
+                                    </td>
+
+
+                                </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            {% else %}
+
+
+                <div class="text-center py-4">
+
+
+                    <p class="text-muted">
+
+                        You have not uploaded any homework assignments yet.
+
+                    </p>
+
+
+                    <a
+                        href="{% url 'upload_homework' %}"
+                        class="btn btn-primary"
+                    >
+
+                        Upload Your First Homework
+
+                    </a>
+
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

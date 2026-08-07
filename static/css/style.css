@@ -1,0 +1,554 @@
+
+:root {
+
+    --primary-color: #0d6efd;
+
+    --dark-color: #212529;
+
+    --muted-color: #6c757d;
+
+    --light-bg: #f8f9fa;
+
+}
+
+
+/* 
+   GLOBAL
+ */
+
+body {
+
+    background-color: #f8f9fa;
+
+    color: #212529;
+
+    font-family:
+
+        "Segoe UI",
+
+        Arial,
+
+        sans-serif;
+
+}
+
+
+main {
+
+    min-height: 75vh;
+
+}
+
+
+/* 
+   NAVBAR
+ */
+
+.main-navbar {
+
+    background-color: #ffffff;
+
+    border-bottom: 1px solid #e9ecef;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+
+}
+
+
+.main-navbar .container-fluid {
+
+    min-height: 64px;
+
+}
+
+
+/* 
+   BRAND
+ */
+
+.brand-logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #212529;
+
+    text-decoration: none;
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+}
+
+
+.brand-logo:hover {
+
+    color: #212529;
+
+}
+
+
+.brand-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background-color: #0d6efd;
+
+    color: #ffffff;
+
+}
+
+
+.brand-highlight {
+
+    color: #0d6efd;
+
+}
+
+
+/* 
+   NAVIGATION LINKS
+ */
+
+.navbar-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+}
+
+
+.nav-link-custom {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 9px 13px;
+
+    border-radius: 8px;
+
+    color: #6c757d;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    transition: all 0.2s ease;
+
+}
+
+
+.nav-link-custom:hover {
+
+    background-color: #e9f2ff;
+
+    color: #0d6efd;
+
+}
+
+
+.nav-link-custom i {
+
+    font-size: 16px;
+
+}
+
+
+/* 
+   ADD STUDENT NAVBAR LINK
+*/
+
+.add-student-link {
+
+    background-color: #0d6efd;
+
+    color: #ffffff;
+
+}
+
+
+.add-student-link:hover {
+
+    background-color: #0b5ed7;
+
+    color: #ffffff;
+
+}
+
+
+/* 
+   LOGIN BUTTON
+ */
+
+.login-link {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 9px 17px;
+
+    border-radius: 8px;
+
+    background-color: #0d6efd;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+.login-link:hover {
+
+    background-color: #0b5ed7;
+
+    color: #ffffff;
+
+}
+
+
+/* 
+   LOGOUT LINK
+ */
+
+.logout-link {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 9px 13px;
+
+    border-radius: 8px;
+
+    color: #dc3545;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+}
+
+
+.logout-link:hover {
+
+    background-color: #fff0f1;
+
+    color: #bb2d3b;
+
+}
+
+
+/*
+   GENERAL CARD IMPROVEMENTS
+ */
+
+.card {
+
+    border-radius: 12px;
+
+}
+
+
+.card {
+
+    transition:
+
+        box-shadow 0.2s ease,
+
+        transform 0.2s ease;
+
+}
+
+
+.card:hover {
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+
+}
+
+
+/* 
+   BUTTONS
+ */
+
+.btn {
+
+    border-radius: 8px;
+
+    font-weight: 500;
+
+}
+
+
+.btn-lg {
+
+    border-radius: 9px;
+
+}
+
+
+/* 
+   FORMS */
+
+.form-control,
+
+.form-select {
+
+    border-radius: 8px;
+
+}
+
+
+.form-control:focus,
+
+.form-select:focus {
+
+    border-color: #86b7fe;
+
+    box-shadow:
+
+        0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+
+}
+
+
+/* 
+   TABLE
+ */
+
+.table {
+
+    vertical-align: middle;
+
+}
+
+
+.table thead th {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #6c757d;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.3px;
+
+}
+
+
+.table tbody tr {
+
+    transition: background-color 0.15s ease;
+
+}
+
+
+.table tbody tr:hover {
+
+    background-color: #f8f9fa;
+
+}
+
+
+/* 
+   ALERT MESSAGES
+ */
+
+.alert {
+
+    border-radius: 10px;
+
+}
+
+
+/* 
+   FOOTER
+ */
+
+.main-footer {
+
+    margin-top: 50px;
+
+    padding: 30px 0;
+
+    background-color: #212529;
+
+    color: #ffffff;
+
+}
+
+
+.footer-brand {
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+}
+
+
+.footer-brand i {
+
+    color: #6ea8fe;
+
+}
+
+
+.footer-text {
+
+    margin-top: 6px;
+
+    margin-bottom: 0;
+
+    color: #adb5bd;
+
+    font-size: 14px;
+
+}
+
+
+.main-footer small {
+
+    color: #adb5bd;
+
+}
+
+
+/* 
+   TEXT SELECTION
+ */
+
+::selection {
+
+    background-color: #0d6efd;
+
+    color: #ffffff;
+
+}
+/* Student List */
+
+.student-id-badge {
+
+    color: #0d6efd;
+
+    font-weight: 600;
+
+    font-size: 14px;
+
+}
+
+
+.student-avatar {
+
+    width: 42px;
+
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #e8f0fe;
+
+    color: #0d6efd;
+
+    font-weight: 700;
+
+}
+
+
+.course-badge {
+
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 6px;
+
+    background: #f1f3f5;
+
+    color: #495057;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+}
+
+
+#studentsTable th {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #6c757d;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.3px;
+
+}
+
+
+#studentsTable td {
+
+    padding-top: 16px;
+
+    padding-bottom: 16px;
+
+}
+
+
+#studentsTable tbody tr {
+
+    transition: background-color 0.2s ease;
+
+}
+
+
+.empty-state {
+
+    padding: 20px;
+
+}

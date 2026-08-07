@@ -1,0 +1,449 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        {% block title %}
+
+        Student Management System
+
+        {% endblock %}
+
+    </title>
+
+
+    <!-- Bootstrap CSS -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+    
+    <!-- NAVBAR -->
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container">
+
+
+            <!-- Brand -->
+
+            <a
+                class="navbar-brand fw-bold"
+                href="{% url 'home' %}"
+            >
+
+                Student Management System
+
+            </a>
+
+
+            <!-- Mobile Menu Button -->
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+            >
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+
+            <!-- Navigation Links -->
+
+            <div
+                class="collapse navbar-collapse"
+                id="mainNavbar"
+            >
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+
+                    <!-- HOME -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            href="{% url 'home' %}"
+                        >
+
+                            Home
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- ABOUT -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            href="{% url 'about' %}"
+                        >
+
+                            About
+
+                        </a>
+
+                    </li>
+
+
+                    {% if user.is_authenticated %}
+
+
+                        
+                        <!-- ADMIN NAVIGATION -->
+                        
+
+
+                        {% if user.is_staff %}
+
+
+                            <!-- Dashboard -->
+
+                            <li class="nav-item">
+
+                                <a
+                                    class="nav-link"
+                                    href="{% url 'admin_dashboard' %}"
+                                >
+
+                                    Dashboard
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Add Student -->
+
+                            <li class="nav-item">
+
+                                <a
+                                    class="nav-link"
+                                    href="{% url 'add_student' %}"
+                                >
+
+                                    Add Student
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Students -->
+
+                            <li class="nav-item">
+
+                                <a
+                                    class="nav-link"
+                                    href="{% url 'student_list' %}"
+                                >
+
+                                    Students
+
+                                </a>
+
+                            </li>
+
+
+                        {% else %}
+
+
+                            
+                            <!-- STUDENT NAVIGATION -->
+                            
+
+
+                            <!-- Student Dashboard -->
+
+                            <li class="nav-item">
+
+                                <a
+                                    class="nav-link"
+                                    href="{% url 'student_dashboard' %}"
+                                >
+
+                                    My Dashboard
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Profile -->
+
+                            <li class="nav-item">
+
+                                <a
+                                    class="nav-link"
+                                    href="{% url 'student_profile' %}"
+                                >
+
+                                    My Profile
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Notes -->
+
+                            <li class="nav-item">
+
+                                <a
+                                    class="nav-link"
+                                    href="{% url 'student_notes' %}"
+                                >
+
+                                    My Notes
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Upload Note -->
+
+                            <li class="nav-item">
+
+                                <a
+                                    class="nav-link"
+                                    href="{% url 'upload_note' %}"
+                                >
+
+                                    Upload Note
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- My Homework -->
+
+                            <li class="nav-item">
+
+                                <a
+                                    class="nav-link"
+                                    href="{% url 'student_homework' %}"
+                                >
+
+                                    My Homework
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Upload Homework -->
+
+                            <li class="nav-item">
+
+                                <a
+                                    class="nav-link"
+                                    href="{% url 'upload_homework' %}"
+                                >
+
+                                    Upload Homework
+
+                                </a>
+
+                            </li>
+
+
+                        {% endif %}
+
+
+                        
+                        <!-- LOGOUT -->
+                        
+
+
+                        <li class="nav-item">
+
+                            <a
+                                class="nav-link text-warning"
+                                href="{% url 'logout' %}"
+                            >
+
+                                Logout
+
+                            </a>
+
+                        </li>
+
+
+                    {% else %}
+
+
+                        
+                        <!-- GUEST NAVIGATION -->
+                        
+
+
+                        <!-- Admin Login -->
+
+                        <li class="nav-item">
+
+                            <a
+                                class="nav-link"
+                                href="{% url 'login' %}"
+                            >
+
+                                Admin Login
+
+                            </a>
+
+                        </li>
+
+
+                        <!-- Student Login -->
+
+                        <li class="nav-item">
+
+                            <a
+                                class="nav-link"
+                                href="{% url 'student_login' %}"
+                            >
+
+                                Student Login
+
+                            </a>
+
+                        </li>
+
+
+                        <!-- Student Registration -->
+
+                        <li class="nav-item">
+
+                            <a
+                                class="nav-link"
+                                href="{% url 'student_register' %}"
+                            >
+
+                                Student Register
+
+                            </a>
+
+                        </li>
+
+
+                    {% endif %}
+
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    
+    <!-- MAIN CONTENT -->
+    
+
+    <main>
+
+
+        <!-- Django Messages -->
+
+        <div class="container mt-3">
+
+
+            {% if messages %}
+
+
+                {% for message in messages %}
+
+
+                    <div
+                        class="alert alert-success alert-dismissible fade show"
+                        role="alert"
+                    >
+
+                        {{ message }}
+
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close"
+                        ></button>
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            {% endif %}
+
+
+        </div>
+
+
+        {% block content %}
+
+        {% endblock %}
+
+
+    </main>
+
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+
+        <p class="mb-0">
+
+            © 2026 Student Management System
+
+        </p>
+
+    </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    >
+
+    </script>
+
+
+</body>
+
+</html>

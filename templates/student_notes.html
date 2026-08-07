@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+
+My Notes | Student Management System
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="container mt-5 mb-5">
+
+
+    <!-- Page Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                My Study Notes
+
+            </h2>
+
+
+            <p class="text-muted mb-0">
+
+                View and manage your uploaded study materials
+
+            </p>
+
+        </div>
+
+
+        <div>
+
+
+            <a
+                href="{% url 'upload_note' %}"
+                class="btn btn-primary"
+            >
+
+                Upload New Note
+
+            </a>
+
+
+            <a
+                href="{% url 'student_dashboard' %}"
+                class="btn btn-secondary"
+            >
+
+                Dashboard
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Notes -->
+
+    <div class="card shadow-sm">
+
+
+        <div class="card-header">
+
+
+            <h5 class="mb-0">
+
+                Uploaded Notes
+
+            </h5>
+
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            {% if notes %}
+
+
+                <div class="table-responsive">
+
+
+                    <table class="table table-hover align-middle">
+
+
+                        <thead class="table-dark">
+
+
+                            <tr>
+
+
+                                <th>
+
+                                    Title
+
+                                </th>
+
+
+                                <th>
+
+                                    Description
+
+                                </th>
+
+
+                                <th>
+
+                                    Uploaded On
+
+                                </th>
+
+
+                                <th>
+
+                                    File
+
+                                </th>
+
+
+                            </tr>
+
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            {% for note in notes %}
+
+
+                                <tr>
+
+
+                                    <td>
+
+
+                                        <strong>
+
+                                            {{ note.title }}
+
+                                        </strong>
+
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ note.description|default:"No description" }}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ note.uploaded_at|date:"d M Y, h:i A" }}
+
+                                    </td>
+
+
+                                    <td>
+
+
+                                        {% if note.file %}
+
+
+                                            <a
+                                                href="{{ note.file.url }}"
+                                                target="_blank"
+                                                class="btn btn-sm btn-primary"
+                                            >
+
+                                                Open File
+
+                                            </a>
+
+
+                                            <a
+                                                href="{{ note.file.url }}"
+                                                download
+                                                class="btn btn-sm btn-success"
+                                            >
+
+                                                Download
+
+                                            </a>
+
+
+                                        {% else %}
+
+
+                                            <span class="text-muted">
+
+                                                No file available
+
+                                            </span>
+
+
+                                        {% endif %}
+
+
+                                    </td>
+
+
+                                </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            {% else %}
+
+
+                <div class="text-center py-5">
+
+
+                    <h5>
+
+                        No Notes Uploaded
+
+                    </h5>
+
+
+                    <p class="text-muted">
+
+                        You have not uploaded any study notes yet.
+
+                    </p>
+
+
+                    <a
+                        href="{% url 'upload_note' %}"
+                        class="btn btn-primary"
+                    >
+
+                        Upload Your First Note
+
+                    </a>
+
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

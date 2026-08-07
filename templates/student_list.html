@@ -1,0 +1,443 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Students | Student Management System
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+
+<!-- Page Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <div class="text-primary small fw-semibold mb-2">
+            STUDENT MANAGEMENT
+        </div>
+
+        <h2 class="fw-bold mb-1">
+            Students
+        </h2>
+
+        <p class="text-muted mb-0">
+            Manage and view all registered students
+        </p>
+    </div>
+
+    <a href="{% url 'add_student' %}"
+       class="btn btn-primary px-4 py-2">
+
+        <i class="bi bi-person-plus-fill me-2"></i>
+        Add Student
+
+    </a>
+
+</div>
+
+
+<!-- Search and Filter -->
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+        <div class="row g-3 align-items-center">
+
+            <div class="col-md-8">
+
+                <div class="input-group">
+
+                    <span class="input-group-text bg-light border-end-0">
+
+                        <i class="bi bi-search text-muted"></i>
+
+                    </span>
+
+                    <input type="text"
+                           id="studentSearch"
+                           class="form-control bg-light border-start-0"
+                           placeholder="Search by student name, ID or course...">
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <select id="courseFilter"
+                        class="form-select bg-light">
+
+                    <option value="">
+                        All Courses
+                    </option>
+
+                    <option value="Python">
+                        Python
+                    </option>
+
+                    <option value="Java">
+                        Java
+                    </option>
+
+                    <option value="React">
+                        React
+                    </option>
+
+                    <option value="Data Science">
+                        Data Science
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Students Table Card -->
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 p-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <h5 class="fw-bold mb-1">
+                    Student Directory
+                </h5>
+
+                <small class="text-muted">
+                    Complete list of registered students
+                </small>
+
+            </div>
+
+
+            <div class="text-end">
+
+                <span class="badge bg-primary-subtle text-primary px-3 py-2">
+
+                    <i class="bi bi-people me-1"></i>
+
+                    {{ students|length }} Students
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0"
+               id="studentsTable">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th class="px-4">
+                        Student ID
+                    </th>
+
+                    <th>
+                        Student
+                    </th>
+
+                    <th>
+                        Email
+                    </th>
+
+                    <th>
+                        Course
+                    </th>
+
+                    <th>
+                        Year
+                    </th>
+
+                    <th>
+                        Gender
+                    </th>
+
+                    <th class="text-center">
+                        Actions
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <!-- Student ID -->
+
+                    <td class="px-4">
+
+                        <span class="student-id-badge">
+
+                            {{ student.student_id }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- Student Name -->
+
+                    <td>
+
+                        <div class="d-flex align-items-center">
+
+                            <div class="student-avatar me-3">
+
+                                {{ student.name|first|upper }}
+
+                            </div>
+
+
+                            <div>
+
+                                <div class="fw-semibold">
+
+                                    {{ student.name }}
+
+                                </div>
+
+                                <small class="text-muted">
+
+                                    Registered Student
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- Email -->
+
+                    <td>
+
+                        <span class="text-muted">
+
+                            <i class="bi bi-envelope me-2"></i>
+
+                            {{ student.email }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- Course -->
+
+                    <td>
+
+                        <span class="course-badge">
+
+                            {{ student.course }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- Year -->
+
+                    <td>
+
+                        <span class="text-muted">
+
+                            {{ student.year }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- Gender -->
+
+                    <td>
+
+                        <span class="text-muted">
+
+                            {{ student.gender }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- Actions -->
+
+                    <td class="text-center">
+
+                        <div class="btn-group">
+
+                            <a href="{% url 'student_detail' student.id %}"
+                               class="btn btn-sm btn-outline-primary"
+                               title="View Student">
+
+                                <i class="bi bi-eye"></i>
+
+                            </a>
+
+
+                            <a href="{% url 'update_student' student.id %}"
+                               class="btn btn-sm btn-outline-warning"
+                               title="Edit Student">
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+
+                            <a href="{% url 'delete_student' student.id %}"
+                               class="btn btn-sm btn-outline-danger"
+                               title="Delete Student">
+
+                                <i class="bi bi-trash"></i>
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="7"
+                        class="text-center py-5">
+
+                        <div class="empty-state">
+
+                            <i class="bi bi-people display-4 text-muted"></i>
+
+                            <h5 class="mt-3 fw-bold">
+
+                                No Students Found
+
+                            </h5>
+
+                            <p class="text-muted">
+
+                                Start by adding your first student.
+
+                            </p>
+
+                            <a href="{% url 'add_student' %}"
+                               class="btn btn-primary">
+
+                                <i class="bi bi-person-plus me-2"></i>
+
+                                Add Student
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- Search and Filter Script -->
+
+<script>
+
+const searchInput =
+    document.getElementById("studentSearch");
+
+const courseFilter =
+    document.getElementById("courseFilter");
+
+const tableRows =
+    document.querySelectorAll("#studentsTable tbody tr");
+
+
+function filterStudents() {
+
+    const searchValue =
+        searchInput.value.toLowerCase();
+
+    const selectedCourse =
+        courseFilter.value.toLowerCase();
+
+
+    tableRows.forEach(function(row) {
+
+        const rowText =
+            row.innerText.toLowerCase();
+
+        const courseCell =
+            row.cells[3]?.innerText.toLowerCase() || "";
+
+
+        const matchesSearch =
+            rowText.includes(searchValue);
+
+
+        const matchesCourse =
+            selectedCourse === "" ||
+            courseCell.includes(selectedCourse);
+
+
+        row.style.display =
+            matchesSearch && matchesCourse
+            ? ""
+            : "none";
+
+    });
+
+}
+
+
+searchInput.addEventListener(
+    "keyup",
+    filterStudents
+);
+
+
+courseFilter.addEventListener(
+    "change",
+    filterStudents
+);
+
+</script>
+
+{% endblock %}

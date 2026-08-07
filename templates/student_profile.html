@@ -1,0 +1,309 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+
+My Profile | Student Management System
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="container mt-5 mb-5">
+
+
+    <!-- Page Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                My Profile
+
+            </h2>
+
+
+            <p class="text-muted mb-0">
+
+                View your student information
+
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'student_dashboard' %}"
+            class="btn btn-secondary"
+        >
+
+            Back to Dashboard
+
+        </a>
+
+
+    </div>
+
+
+    <!-- Profile Card -->
+
+    <div class="card shadow-sm">
+
+
+        <div class="card-header bg-primary text-white">
+
+
+            <h4 class="mb-0">
+
+                {{ student.name }}
+
+            </h4>
+
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            <div class="row">
+
+
+                <div class="col-md-6 mb-4">
+
+
+                    <h6 class="text-muted">
+
+                        Student ID
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.student_id }}
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+
+                    <h6 class="text-muted">
+
+                        Full Name
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.name }}
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+
+                    <h6 class="text-muted">
+
+                        Email Address
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.email }}
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+
+                    <h6 class="text-muted">
+
+                        Phone Number
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.phone }}
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+
+                    <h6 class="text-muted">
+
+                        Date of Birth
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.date_of_birth|default:"Not provided" }}
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+
+                    <h6 class="text-muted">
+
+                        Gender
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.gender }}
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+
+                    <h6 class="text-muted">
+
+                        Course
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.course }}
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+
+                    <h6 class="text-muted">
+
+                        Department
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.department }}
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+
+                    <h6 class="text-muted">
+
+                        Academic Year
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.year }}
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+
+                    <h6 class="text-muted">
+
+                        Admission Date
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.admission_date|default:"Not provided" }}
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="col-12 mb-3">
+
+
+                    <h6 class="text-muted">
+
+                        Address
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.address }}
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

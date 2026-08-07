@@ -1,0 +1,661 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+
+Student Details | Student Management System
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="container mt-5 mb-5">
+
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                Student Details
+
+            </h2>
+
+
+            <p class="text-muted mb-0">
+
+                Complete information about the student
+
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'student_list' %}"
+            class="btn btn-secondary"
+        >
+
+            Back to Students
+
+        </a>
+
+
+    </div>
+
+
+    <div class="card shadow-sm">
+
+
+        <div class="card-header bg-primary text-white">
+
+
+            <h4 class="mb-0">
+
+                {{ student.name }}
+
+            </h4>
+
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            <div class="row">
+
+
+                <div class="col-md-6 mb-4">
+
+                    <h6 class="text-muted">
+
+                        Student ID
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.student_id }}
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <h6 class="text-muted">
+
+                        Full Name
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.name }}
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <h6 class="text-muted">
+
+                        Email Address
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.email }}
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <h6 class="text-muted">
+
+                        Phone Number
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.phone }}
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <h6 class="text-muted">
+
+                        Date of Birth
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.date_of_birth|default:"Not provided" }}
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <h6 class="text-muted">
+
+                        Gender
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.gender }}
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <h6 class="text-muted">
+
+                        Course
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.course }}
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <h6 class="text-muted">
+
+                        Department
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.department }}
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <h6 class="text-muted">
+
+                        Academic Year
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.year }}
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <h6 class="text-muted">
+
+                        Admission Date
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.admission_date|default:"Not provided" }}
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-12 mb-3">
+
+                    <h6 class="text-muted">
+
+                        Address
+
+                    </h6>
+
+
+                    <p class="fs-5">
+
+                        {{ student.address }}
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="card-footer">
+
+
+            <a
+                href="{% url 'update_student' student.id %}"
+                class="btn btn-warning"
+            >
+
+                Edit Student
+
+            </a>
+
+
+            <a
+                href="{% url 'delete_student' student.id %}"
+                class="btn btn-danger"
+            >
+
+                Delete Student
+
+            </a>
+
+
+            <a
+                href="{% url 'student_list' %}"
+                class="btn btn-secondary"
+            >
+
+                Back
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- STUDENT UPLOADED NOTES -->
+
+    <div class="card shadow-sm mt-4">
+
+
+        <div class="card-header bg-dark text-white">
+
+
+            <h5 class="mb-0 text-white">
+
+                Uploaded Study Notes
+
+            </h5>
+
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            {% if notes %}
+
+
+                <div class="table-responsive">
+
+
+                    <table class="table table-hover align-middle">
+
+
+                        <thead class="table-dark">
+
+
+                            <tr>
+
+
+                                <th>
+
+                                    Title
+
+                                </th>
+
+
+                                <th>
+
+                                    Subject
+
+                                </th>
+
+
+                                <th>
+
+                                    Uploaded On
+
+                                </th>
+
+
+                                <th>
+
+                                    Action
+
+                                </th>
+
+
+                            </tr>
+
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            {% for note in notes %}
+
+
+                                <tr>
+
+
+                                    <td>
+
+                                        <strong>
+
+                                            {{ note.title }}
+
+                                        </strong>
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ note.subject }}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ note.uploaded_at|date:"d M Y, h:i A" }}
+
+                                    </td>
+
+
+                                    <td>
+
+
+                                        {% if note.file %}
+
+
+                                            <a
+                                                href="{{ note.file.url }}"
+                                                target="_blank"
+                                                class="btn btn-sm btn-primary"
+                                            >
+
+                                                Open/Download File
+
+                                            </a>
+
+
+                                        {% else %}
+
+
+                                            <span class="text-muted">
+
+                                                No file
+
+                                            </span>
+
+
+                                        {% endif %}
+
+
+                                    </td>
+
+
+                                </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            {% else %}
+
+
+                <p class="text-muted mb-0">
+
+                    No study notes uploaded by this student.
+
+                </p>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- STUDENT UPLOADED HOMEWORK -->
+
+    <div class="card shadow-sm mt-4">
+
+
+        <div class="card-header bg-dark text-white">
+
+
+            <h5 class="mb-0 text-white">
+
+                Uploaded Homework Assignments
+
+            </h5>
+
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            {% if homeworks %}
+
+
+                <div class="table-responsive">
+
+
+                    <table class="table table-hover align-middle">
+
+
+                        <thead class="table-dark">
+
+
+                            <tr>
+
+
+                                <th>
+
+                                    Title
+
+                                </th>
+
+
+                                <th>
+
+                                    Subject
+
+                                </th>
+
+
+                                <th>
+
+                                    Uploaded On
+
+                                </th>
+
+
+                                <th>
+
+                                    Action
+
+                                </th>
+
+
+                            </tr>
+
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            {% for homework in homeworks %}
+
+
+                                <tr>
+
+
+                                    <td>
+
+                                        <strong>
+
+                                            {{ homework.title }}
+
+                                        </strong>
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ homework.subject }}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ homework.uploaded_at|date:"d M Y, h:i A" }}
+
+                                    </td>
+
+
+                                    <td>
+
+
+                                        {% if homework.file %}
+
+
+                                            <a
+                                                href="{{ homework.file.url }}"
+                                                target="_blank"
+                                                class="btn btn-sm btn-primary"
+                                            >
+
+                                                Open/Download File
+
+                                            </a>
+
+
+                                        {% else %}
+
+
+                                            <span class="text-muted">
+
+                                                No file
+
+                                            </span>
+
+
+                                        {% endif %}
+
+
+                                    </td>
+
+
+                                </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            {% else %}
+
+
+                <p class="text-muted mb-0">
+
+                    No homework assignments uploaded by this student.
+
+                </p>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}
