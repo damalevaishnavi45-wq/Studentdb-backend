@@ -1343,4 +1343,41 @@ def delete_homework(request, id):
 
         }
 
+
     )
+
+def media_diagnostic(request):
+    from django.http import JsonResponse
+    from django.contrib.auth.decorators import login_required
+    from django.utils.decorators import method_decorator
+    import os
+
+    if not request.user.is_authenticated:
+        return JsonResponse({"error": "Login required"}, status=401)
+
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({"error": "Admin access required"}, status=403)
+
+    def check_files(queryset):
+        results = []
+
+        for item in queryset:
+            try:
+                results.append({
+                    "title": item.title,
+                    "file_name": item.file.name,
+                    "exists_on_render": os.path.isfile(item.file.path)
+                })
+            except Exception as error:
+                results.append({
+                    "title": item.title,
+                    "file_name": item.file.name,
+                    "error": str(error)
+                })
+
+        return results
+
+    return JsonResponse({
+        "notes": check_files(Note.objects.all()),
+        "homework": check_files(Homework.objects.all())
+    }, indent=2)
