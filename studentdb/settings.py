@@ -8,7 +8,8 @@ https://docs.djangoproject.com/en/6.0/topics/settings/
 """
 
 from pathlib import Path
-
+import os
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -17,8 +18,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # =========================================================
 # SECURITY
 # =========================================================
+load_dotenv(BASE_DIR / ".env")
+SECRET_KEY = os.getenv('django-insecure-7a&6b&75=k)utau!+8%9nc-7n-ld9c+y#si6a2e!zjvqpy=m5v')
 
-SECRET_KEY = 'django-insecure-7a&6b&75=k)utau!+8%9nc-7n-ld9c+y#si6a2e!zjvqpy=m5v'
 
 DEBUG = True
 
