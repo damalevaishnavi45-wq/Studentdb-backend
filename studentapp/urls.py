@@ -164,14 +164,4 @@ urlpatterns = [
         name='delete_homework'
     ),
 
-    # =========================
-    # TEMPORARY MEDIA DIAGNOSTIC
-    # =========================
-
-    path(
-        'admin/media-diagnostic/',
-        views.media_diagnostic,
-        name='media_diagnostic'
-    ),
-
 ]

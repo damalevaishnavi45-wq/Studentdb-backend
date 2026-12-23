@@ -1380,4 +1380,4 @@ def media_diagnostic(request):
     return JsonResponse({
         "notes": check_files(Note.objects.all()),
         "homework": check_files(Homework.objects.all())
-    }, indent=2)
+    }, json_dumps_params={"indent": 2})
